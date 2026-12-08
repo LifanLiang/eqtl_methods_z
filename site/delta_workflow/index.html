@@ -1,0 +1,619 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Methods notes for differential-expression-linked-to-alleles QTL analysis">
+      
+      
+        <meta name="author" content="Lifan Liang">
+      
+      
+        <link rel="canonical" href="https://LifanLiang.github.io/eqtl_methods_z/delta_workflow/">
+      
+      
+      
+        <link rel="prev" href="../OneK1K_sigma_results/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.1">
+    
+    
+      
+        <title>Workflow chart for real data application - DeltaQTL</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.0006804e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="DeltaQTL" class="md-header__button md-logo" aria-label="DeltaQTL" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DeltaQTL
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Workflow chart for real data application
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="DeltaQTL" class="md-nav__button md-logo" aria-label="DeltaQTL" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DeltaQTL
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NB-delta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Negative Binomial model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Simulation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sigma_calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Impact of random slope in simulation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OneK1K_sigma_results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Existence of donor-specific contextual effects in real data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow chart for real data application
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+  <h1>Workflow chart for real data application</h1>
+
+<pre class="mermaid"><code>flowchart TD
+
+    %% ---------------- INPUTS ----------------
+    subgraph IN["User inputs"]
+        direction LR
+        GT["&lt;b&gt;Genotype&lt;/b&gt;&lt;br/&gt;PLINK .bed / .bim / .fam"]
+        EX["&lt;b&gt;Gene expression&lt;/b&gt;&lt;br/&gt;Seurat / SingleCellExperiment&lt;br/&gt;h5ad / 10x MTX"]
+        ANN["&lt;b&gt;Gene annotation&lt;/b&gt; — CSV&lt;br/&gt;gene_id, chr, start, end, tss"]
+        COV["&lt;b&gt;Donor covariates&lt;/b&gt; — CSV&lt;br/&gt;age, sex, genoPCs, PEER"]
+    end
+
+    %% ---------------- READERS ----------------
+    GT --&gt; RG["&lt;b&gt;delta_from_plink&lt;/b&gt;()&lt;br/&gt;&lt;i&gt;lazy: no matrix materialised&lt;/i&gt;"]
+    EX --&gt; RE["&lt;b&gt;delta_from_seurat&lt;/b&gt;() / _sce / _h5ad / _10x"]
+
+    RG --&gt; GOBJ["&lt;b&gt;delta_genotype&lt;/b&gt; object&lt;br/&gt;+ snp_info&lt;br/&gt;variant_id, pos,&lt;br/&gt;effect_allele, maf, r2"]
+    RE --&gt; CNT["counts — genes x cells&lt;br/&gt;raw integers, sparse"]
+    RE --&gt; CM["cell_meta&lt;br/&gt;donor_id, pct_mt, nCount"]
+
+    %% ---------------- HELPERS ----------------
+    CM --&gt; HB["&lt;b&gt;delta_poly_basis&lt;/b&gt;()&lt;br/&gt;&lt;i&gt;orthogonal, unit per-cell SD&lt;/i&gt;"]
+    CM --&gt; HS["&lt;b&gt;delta_size_factors&lt;/b&gt;()&lt;br/&gt;&lt;i&gt;full transcriptome, global&lt;/i&gt;"]
+    HB --&gt; CTX["context — N x K"]
+    HS --&gt; OFF["offset — log s_i"]
+
+    %% ---------------- INPUT OBJECT ----------------
+    CNT --&gt; DIN
+    CM --&gt; DIN
+    CTX --&gt; DIN
+    OFF --&gt; DIN
+    DIN["&lt;b&gt;delta_input&lt;/b&gt;()&lt;br/&gt;&lt;i&gt;validates: raw counts, donor IDs,&lt;br/&gt;row/col alignment&lt;/i&gt;"]
+
+    DIN --&gt; S1
+
+    %% ---------------- CORE ----------------
+    subgraph CORE["DELTA"]
+        direction TB
+
+        S1["&lt;b&gt;delta_stage1&lt;/b&gt;()&lt;br/&gt;per-donor NB regression&lt;br/&gt;glmGamPoi backend"]
+
+        S1 --&gt; TH["&lt;b&gt;&amp;Theta;&lt;/b&gt; — K1 x D x G&lt;br/&gt;context coefficients"]
+        S1 --&gt; VD["&lt;b&gt;V_d&lt;/b&gt; — K1 x K1 x G&lt;br/&gt;sampling covariance"]
+        S1 --&gt; AL["&lt;b&gt;&amp;alpha;&lt;/b&gt; — overdispersion&lt;br/&gt;&lt;i&gt;two-pass pooled&lt;/i&gt;"]
+
+        AL -.-&gt; VD
+
+        TH --&gt; NL
+        VD --&gt; NL
+        NL["&lt;b&gt;nulllock_reml&lt;/b&gt;()&lt;br/&gt;&amp;Sigma; once per gene, under &amp;beta;=0&lt;br/&gt;diag / intercept / unstructured"]
+
+        NL --&gt; W["&lt;b&gt;build_W_list&lt;/b&gt;()&lt;br/&gt;W_d = inverse of &amp;#40;&amp;Sigma; + V_d&amp;#41;&lt;br/&gt;&lt;i&gt;locked, reused genome-wide&lt;/i&gt;"]
+
+        W --&gt; S2["&lt;b&gt;delta_stage2&lt;/b&gt;()&lt;br/&gt;GLS cis screen&lt;br/&gt;GEMM + Schur complement"]
+        TH --&gt; S2
+
+        S2 --&gt; PERM["&lt;b&gt;delta_permute&lt;/b&gt;()&lt;br/&gt;donor&amp;rarr;genotype shuffle&lt;br/&gt;&lt;i&gt;&amp;Sigma; needs no re-estimation&lt;/i&gt;"]
+    end
+
+    %% ---------------- GENOTYPE ACCESS ----------------
+    GOBJ --&gt; CIS["&lt;b&gt;cis_dosage&lt;/b&gt;&amp;#40;gt, chr, start, end, donors&amp;#41;&lt;br/&gt;donor x cis-block dosage"]
+    ANN --&gt; CIS
+    CIS --&gt; S2
+    COV --&gt; ZM["Zmat — donor x q&lt;br/&gt;&lt;i&gt;interacted with all K1 coordinates&lt;/i&gt;"]
+    ZM --&gt; NL
+    ZM --&gt; S2
+
+    %% ---------------- OUTPUT ----------------
+    S2 --&gt; OUT
+    PERM --&gt; OUT
+    OUT["&lt;b&gt;Summary statistics — one row per gene x variant x coordinate&lt;/b&gt;"]
+
+    OUT --&gt; TBL["gene_id | variant_id | coordinate&lt;br/&gt;&amp;#40;intercept, context_1 ... context_K&amp;#41;&lt;br/&gt;beta | se | z | p_coord&lt;br/&gt;p_joint &amp;#40;K1 df&amp;#41; | p_perm &amp;#40;gene-level&amp;#41;&lt;br/&gt;n_donors | maf | sigma_coord | converged"]
+
+    %% ---------------- DOWNSTREAM ----------------
+    TBL --&gt; D1["&lt;b&gt;delta_contrast&lt;/b&gt;()&lt;br/&gt;&amp;gamma;_j &amp;minus; &amp;gamma;_k&lt;br/&gt;&lt;i&gt;valid SE from &amp;Sigma; covariance&lt;/i&gt;"]
+    TBL --&gt; D2["&lt;b&gt;SuSiE&lt;/b&gt; fine-mapping&lt;br/&gt;interaction credible sets"]
+    TBL --&gt; D3["Calibration diagnostics&lt;br/&gt;QQ, &amp;lambda;_GC, permutation Type I"]
+
+    %% ---------------- STYLE ----------------
+    classDef input fill:#eef4fb,stroke:#5b8db8,stroke-width:1px,color:#13293d
+    classDef fn fill:#fff6e8,stroke:#d08b2c,stroke-width:1px,color:#3d2a13
+    classDef data fill:#f4f4f4,stroke:#9a9a9a,stroke-width:1px,color:#2b2b2b
+    classDef out fill:#eaf6ee,stroke:#4a9960,stroke-width:1.5px,color:#13301d
+
+    class GT,EX,ANN,COV input
+    class RG,RE,HB,HS,DIN,S1,NL,W,S2,PERM,CIS,D1,D2,D3 fn
+    class GOBJ,CNT,CM,CTX,OFF,TH,VD,AL,ZM data
+    class OUT,TBL out</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../OneK1K_sigma_results/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Existence of donor-specific contextual effects in real data">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Existence of donor-specific contextual effects in real data
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

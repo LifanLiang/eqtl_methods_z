@@ -1,0 +1,1311 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Speed and statistical equivalence of DELTA against a one-stage negative-binomial mixed model">
+      
+      
+        <meta name="author" content="Lifan Liang">
+      
+      
+        <link rel="canonical" href="https://LifanLiang.github.io/eqtl_methods_z/simulation/">
+      
+      
+      
+        <link rel="prev" href="../notation/">
+      
+      
+        <link rel="next" href="../sigma_calibration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.1">
+    
+    
+      
+        <title>Two-stage vs one-stage benchmark - DeltaQTL</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.0006804e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="DeltaQTL" class="md-header__button md-logo" aria-label="DeltaQTL" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DeltaQTL
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Two-stage vs one-stage benchmark
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="DeltaQTL" class="md-nav__button md-logo" aria-label="DeltaQTL" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DeltaQTL
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NB-delta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Negative Binomial model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Simulation
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Simulation
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-generative-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Generative process
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Generative process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#donor-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Donor level
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cell-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cell level
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter values
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-three-arms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. The three arms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Evaluation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-the-two-stage-estimator-agrees-with-the-one-stage-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.1 The two-stage estimator agrees with the one-stage model
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-locking-sigma-costs-a-little-power-and-only-where-there-is-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.2 Locking <span class="arithmatex">\(\Sigma\)</span> costs a little power, and only where there is signal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.3 Speed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-projection-to-a-genome-wide-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.4 Projection to a genome-wide scan
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reproducing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sigma_calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Impact of random slope in simulation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OneK1K_sigma_results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Existence of donor-specific contextual effects in real data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delta_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow chart for real data application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-generative-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Generative process
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Generative process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#donor-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Donor level
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cell-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cell level
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter values
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-three-arms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. The three arms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Evaluation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-the-two-stage-estimator-agrees-with-the-one-stage-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.1 The two-stage estimator agrees with the one-stage model
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-locking-sigma-costs-a-little-power-and-only-where-there-is-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.2 Locking <span class="arithmatex">\(\Sigma\)</span> costs a little power, and only where there is signal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.3 Speed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-projection-to-a-genome-wide-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.4 Projection to a genome-wide scan
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reproducing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="two-stage-vs-one-stage-benchmark">Two-stage vs one-stage benchmark<a class="headerlink" href="#two-stage-vs-one-stage-benchmark" title="Permanent link">&para;</a></h1>
+<p>This page reports a single controlled comparison between DELTA's two-stage
+estimator and the one-stage negative-binomial mixed model it approximates. The
+speed and the equivalence results come from the <em>same</em> model fits, so the cost
+and the benefit of the architecture are measured on identical data.</p>
+<p>Produced by <code>delta_speed.R</code>; the generative process lives in
+<code>simulate_delta_nb()</code> in <code>delta_nb_sim.R</code>; figures by <code>plot_benchmark.R</code>.</p>
+<hr />
+<h2 id="1-generative-process">1. Generative process<a class="headerlink" href="#1-generative-process" title="Permanent link">&para;</a></h2>
+<p>Synthetic counts are drawn from exactly the model DELTA assumes — no cell-level
+Gaussian noise on the log scale (the NB dispersion <em>is</em> the cell-level noise)
+and no donor-level covariates inside Stage 1 (those are collinear with the
+within-donor intercept and are absorbed into <span class="arithmatex">\(\Delta_{d0}\)</span>).</p>
+<h3 id="donor-level">Donor level<a class="headerlink" href="#donor-level" title="Permanent link">&para;</a></h3>
+<p>Genotypes for a cis-window of <span class="arithmatex">\(S\)</span> SNPs, with SNP 1 the causal variant:</p>
+<div class="arithmatex">\[G_{ds} \sim \text{Binomial}(2,\ 0.3)\]</div>
+<p>Two genotype principal components, with PC1 deliberately correlated with the
+causal dosage so the nuisance block has real confounding to remove:</p>
+<div class="arithmatex">\[\text{gPC}_1 = 0.4\,\widetilde{G}_{d1} + \sqrt{1-0.4^2}\,\varepsilon_d, \qquad \mathbf{H}_d = [1,\ \text{gPC}_1,\ \text{gPC}_2]\]</div>
+<p>Donor random effects, with a <strong>diagonal</strong> covariance used both as the generative
+truth and as the working structure:</p>
+<div class="arithmatex">\[\mathbf{b}_d \sim \mathcal{MVN}(\mathbf{0},\ \Sigma), \qquad \Sigma = \mathrm{diag}(0.250,\ 0.2025,\ 0.250)\]</div>
+<p>The donor's total contextual effect vector over the <span class="arithmatex">\(K_1 = K+1\)</span> coordinates
+(intercept plus <span class="arithmatex">\(K\)</span> contexts) is</p>
+<div class="arithmatex">\[\bf\Delta_d = G_{d}\,\bf\beta \;+\; \Gamma\,\mathbf{H}_d^{T} \;+\; \mathbf{b}_d\]</div>
+<h3 id="cell-level">Cell level<a class="headerlink" href="#cell-level" title="Permanent link">&para;</a></h3>
+<p>Per donor, <span class="arithmatex">\(n_d \sim \text{Poisson}(\bar n)\)</span> cells. Context scores are drawn
+with equicorrelation 0.5 and an all-ones intercept column prepended:</p>
+<div class="arithmatex">\[[X_{di1},\ X_{di2}]^{T} \sim \mathcal{MVN}\left(\mathbf{0},\ \begin{bmatrix} 1 &amp; 0.5 \\ 0.5 &amp; 1\end{bmatrix}\right), \qquad \mathbf{X}_{di} = [1,\ X_{di1},\ X_{di2}]^{T}\]</div>
+<p>Size factors are lognormal, normalised to geometric mean 1 (the <code>normed_sum</code>
+convention), so <span class="arithmatex">\(e^{\Delta_{d0}}\)</span> is the expected count in a reference-depth
+cell:</p>
+<div class="arithmatex">\[s_{di} = \exp(\mathcal{N}(0,\ 0.35^2)) \big/ \text{geometric mean}\]</div>
+<p>Counts follow a negative binomial with a log link and the size factor as a fixed
+offset:</p>
+<div class="arithmatex">\[\log \mu_{di} = \log s_{di} + \mathbf{X}_{di}^{T}\bf\Delta_d, \qquad y_{di} \sim \mathrm{NB}(\mu_{di},\ \alpha)\]</div>
+<p>with NB2 variance <span class="arithmatex">\(\mathrm{Var}(y_{di}) = \mu_{di} + \alpha\,\mu_{di}^2\)</span>.</p>
+<h3 id="parameter-values">Parameter values<a class="headerlink" href="#parameter-values" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(D\)</span></td>
+<td>donors</td>
+<td>100</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(K\)</span></td>
+<td>contexts</td>
+<td>2 (so <span class="arithmatex">\(K_1 = 3\)</span> coordinates)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\bar n\)</span></td>
+<td>cells per donor</td>
+<td><strong>50 / 150 / 400</strong> (swept)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(S\)</span></td>
+<td>cis-window size</td>
+<td><strong>1 / 10 / 100 / 1000</strong> (swept)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\bf\beta\)</span></td>
+<td>genetic effects</td>
+<td><span class="arithmatex">\((0.30,\ 0.00,\ 0.35)\)</span> — main, context 1, context 2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\Gamma_{\cdot 1}\)</span></td>
+<td>population intercept and context slopes</td>
+<td><span class="arithmatex">\((\log 1.5,\ 0.40,\ -0.25)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\Gamma_{12},\Gamma_{22},\Gamma_{32}\)</span></td>
+<td>gPC1 main, gPC1 × context</td>
+<td><span class="arithmatex">\(0.10,\ 0.15,\ 0.20\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\alpha\)</span></td>
+<td>overdispersion (shared)</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>MAF</td>
+<td>minor allele frequency</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(G\)</span></td>
+<td>genes simulated</td>
+<td>6, all causal</td>
+</tr>
+</tbody>
+</table>
+<p><span class="arithmatex">\(\beta_1 = 0\)</span> by construction: <strong>context 1 carries no genetic interaction</strong>,
+making it the internal control throughout the results. Cell-level covariates are
+switched off (<code>nZ = 0</code>) so all three arms have matching fixed and random
+structures. Total cells: 5,089 / 14,865 / 40,219.</p>
+<hr />
+<h2 id="2-the-three-arms">2. The three arms<a class="headerlink" href="#2-the-three-arms" title="Permanent link">&para;</a></h2>
+<p>All three are <strong>cold-started</strong> on <strong>identical data</strong> with a diagonal working
+covariance. Arms 2 and 3 share a byte-identical Stage 1, so each pairwise
+comparison isolates exactly one design choice.</p>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Per gene</th>
+<th>Per SNP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(1) one-stage</strong></td>
+<td>—</td>
+<td>one full NB-GLMM refit (RTMB Laplace)</td>
+</tr>
+<tr>
+<td><strong>(2) two-stage, per-SNP <span class="arithmatex">\(\Sigma\)</span></strong></td>
+<td>Stage 1 NB fit per donor</td>
+<td><span class="arithmatex">\(\Sigma\)</span> re-estimated jointly with <span class="arithmatex">\([\mathbf{b},\bf\beta]\)</span> by REML</td>
+</tr>
+<tr>
+<td><strong>(3) two-stage, locked <span class="arithmatex">\(\Sigma\)</span> (DELTA)</strong></td>
+<td>Stage 1 + one REML fit of <span class="arithmatex">\(\Sigma\)</span> under <span class="arithmatex">\(\bf\beta = 0\)</span></td>
+<td>closed-form GEMM screen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>1 vs 2 — the two-stage design, alone.</strong> Both refit per SNP. The only difference 
+is a cell-level Laplace GLMM over <span class="arithmatex">\(N\)</span> cells versus a donor-level Gaussian REML over 
+<span class="arithmatex">\(D\)</span> summary statistics. No lock is involved.</p>
+<p><strong>2 vs 3 — the null-lock, alone.</strong> Identical Stage 1, identical estimand, identical 
+Gaussian second stage. The only difference is whether <span class="arithmatex">\(\Sigma\)</span> is re-estimated at every 
+SNP (no reuse, hence iterative) or locked once (reusable, hence the cis-window collapses 
+to three GEMMs).</p>
+<p><strong>Arm 1, one-stage GLMM, cannot use the null-lock trick.</strong> <span class="arithmatex">\(\bf\beta\)</span> enters the 
+one-stage likelihood non-linearly, so there is no moment assembly to reuse: the 
+IRLS weight <span class="arithmatex">\(\omega_i = \mu_i/(1+\alpha\mu_i)\)</span> depends on both the genotype and 
+the current <span class="arithmatex">\(\bf\beta\)</span>. Hence, we cannot estimate the mixed-effect covariance in 
+the null model and applied it to each SNP. For Arm 2 and 3, Stage 1 compresses each 
+donor to <span class="arithmatex">\((\hat{\bf\Delta}_d, V_d)\)</span> once, after which <span class="arithmatex">\(\bf\beta\)</span> appears <em>linearly</em> 
+and the covariance no longer depends on it.</p>
+<hr />
+<h2 id="3-evaluation">3. Evaluation<a class="headerlink" href="#3-evaluation" title="Permanent link">&para;</a></h2>
+<p><strong>Computational Cost.</strong> DELTA's Stage 1 is charged from a <strong>separate single-gene fit</strong>,
+giving it no credit for batching across genes; the batched figure
+(0.119–0.258 s per gene over 6 genes) is recorded alongside and is roughly half
+the single-gene cost. The null-lock is per gene; the screen is per gene × <span class="arithmatex">\(S\)</span>,
+timed as a median over 25 repeats. Arms 1 and 2 are per-SNP:
+<span class="arithmatex">\(G \times n_{\text{eval}} = 24\)</span> fits measured per setting.</p>
+<p><strong>StatisticalEquivalence.</strong> Every fitted (gene, SNP, coordinate) is compared pairwise
+across arms on the estimate, the standard error and the p-value. Results are
+split by <strong>causal versus null SNP</strong>, because the lock can only absorb variance
+where the genotype actually injects donor-varying slope variance; pooling the
+two dilutes its cost.</p>
+<p>Single-threaded R 4.6.1. in M1 Macbook.</p>
+<hr />
+<h2 id="4-results">4. Results<a class="headerlink" href="#4-results" title="Permanent link">&para;</a></h2>
+<h3 id="41-the-two-stage-estimator-agrees-with-the-one-stage-model">4.1 The two-stage estimator agrees with the one-stage model<a class="headerlink" href="#41-the-two-stage-estimator-agrees-with-the-one-stage-model" title="Permanent link">&para;</a></h3>
+<p><img alt="Agreement between one-stage and two-stage estimates" src="../assets/benchmark/fig1_agreement.png" /></p>
+<p><em>Arm 1 versus arm 2, all 216 fitted (gene, SNP, coordinate) triples. (A) effect
+estimates, (B) standard errors, dashed line is <span class="arithmatex">\(y = x\)</span>; colour is cells per
+donor, symbol is coordinate. (C) mean relative disagreement against cells per
+donor, with a <span class="arithmatex">\(1/n\)</span> reference.</em></p>
+<table>
+<thead>
+<tr>
+<th>cells/donor</th>
+<th><span class="arithmatex">\(r\)</span> (estimates)</th>
+<th>mean rel. diff.</th>
+<th>max abs. diff.</th>
+<th>SE ratio (&frac12;)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>1.000</td>
+<td>2.0 %</td>
+<td>6.9 × 10⁻³</td>
+<td>0.996</td>
+</tr>
+<tr>
+<td>150</td>
+<td>1.000</td>
+<td>0.6 %</td>
+<td>2.1 × 10⁻³</td>
+<td>0.985</td>
+</tr>
+<tr>
+<td>400</td>
+<td>1.000</td>
+<td>0.2 %</td>
+<td>6.4 × 10⁻⁴</td>
+<td>0.982</td>
+</tr>
+</tbody>
+</table>
+<p>Effect estimates are indistinguishable: <span class="arithmatex">\(r = 1.000\)</span> at every setting, with the
+largest single disagreement anywhere being <span class="arithmatex">\(6.9\times10^{-3}\)</span> against effects of
+0.30–0.35. p-value agreement is <span class="arithmatex">\(r(-\log_{10}p) \geq 0.996\)</span> and concordance at
+<span class="arithmatex">\(\alpha = 0.05\)</span> is 1.000 in all but two cells of the grid.</p>
+<p>The disagreement that does exist <strong>falls roughly as <span class="arithmatex">\(1/n_{\text{cells}}\)</span></strong> — 2.0 %
+at 50 cells per donor, 0.2 % at 400. That is the expected behaviour and the
+honest statement of the method's validity domain: Stage 1's normal approximation
+<span class="arithmatex">\(\hat{\bf\Delta}_d \sim \mathcal{MVN}(\bf\Delta_d, V_d)\)</span> is
+asymptotic in cells per donor, so the two-stage estimator converges on the
+one-stage one as sequencing depth per donor grows.</p>
+<details class="note">
+<summary>Caveats for this result</summary>
+<ul>
+<li><strong>Standard errors differ by a constant ~1.5–1.8 % that does not shrink with
+  cells.</strong> Arm 2 uses REML and arm 1 uses ML for the variance components;
+  with <span class="arithmatex">\(D = 100\)</span> and 9 nuisance parameters, REML inflates <span class="arithmatex">\(\hat\Sigma\)</span> by
+  roughly <span class="arithmatex">\(D/(D-9) \approx 1.10\)</span>, which is a couple of percent on the SE and
+  depends on <span class="arithmatex">\(D\)</span> rather than on cells — consistent with what is observed. A
+  matched-REML run to confirm this is pending, so the residual gap should be
+  read as <em>probably</em> a likelihood convention, not <em>certainly</em>.</li>
+<li><strong>Causal-SNP rows rest on <span class="arithmatex">\(n = 6\)</span></strong> (one causal SNP × 6 genes); null-SNP
+  rows have <span class="arithmatex">\(n = 18\)</span>. The pattern is consistent across all three cells
+  settings but a larger <span class="arithmatex">\(G\)</span> is warranted before treating any single cell as
+  precise.</li>
+<li><strong>The three cells settings share one random seed.</strong> Genotypes, donors and
+  contexts are identical across them and only cell counts differ, making the
+  comparison paired and clean — but the trend in panel C is one paired
+  experiment, not three independent confirmations.</li>
+</ul>
+</details>
+<h3 id="42-locking-sigma-costs-a-little-power-and-only-where-there-is-signal">4.2 Locking <span class="arithmatex">\(\Sigma\)</span> costs a little power, and only where there is signal<a class="headerlink" href="#42-locking-sigma-costs-a-little-power-and-only-where-there-is-signal" title="Permanent link">&para;</a></h3>
+<p><img alt="Cost of locking Sigma" src="../assets/benchmark/fig2_lock.png" /></p>
+<p><em>Arm 3 versus arm 2. (A) standard errors, (B) SE ratio by coordinate split by
+SNP class with group means as bars, (C) <span class="arithmatex">\(-\log_{10} p\)</span>. Orange is the causal
+SNP, blue the null SNPs; dashed lines are <span class="arithmatex">\(y = x\)</span> and ratio <span class="arithmatex">\(= 1\)</span>.</em></p>
+<p>Ratio of mean standard errors, locked over per-SNP:</p>
+<table>
+<thead>
+<tr>
+<th>coordinate</th>
+<th>true effect</th>
+<th>causal SNP (50 / 150 / 400)</th>
+<th>null SNPs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>main</td>
+<td>0.30</td>
+<td>1.052 / 1.078 / 1.073</td>
+<td>0.999 / 1.000 / 1.003</td>
+</tr>
+<tr>
+<td><strong>context 1</strong></td>
+<td><strong>0.00</strong></td>
+<td><strong>0.997 / 0.999 / 1.003</strong></td>
+<td>1.000 / 1.000 / 0.998</td>
+</tr>
+<tr>
+<td>context 2</td>
+<td>0.35</td>
+<td>1.096 / 1.111 / 1.090</td>
+<td>0.998 / 1.000 / 1.003</td>
+</tr>
+</tbody>
+</table>
+<p>Locking inflates the standard error by <strong>5–11 % on coordinates carrying a true
+effect at the causal SNP</strong>, by nothing measurable on the coordinate where
+<span class="arithmatex">\(\beta_1 = 0\)</span>, and by nothing measurable on any coordinate of any null SNP. The
+effect is flat in cells per donor. Point estimates agree to <span class="arithmatex">\(3\times10^{-5}\)</span>
+relative with <span class="arithmatex">\(r_{\text{est}} = 1.000\)</span>, so this is a variance-side cost with no
+estimator bias.</p>
+<p>This is self-absorption behaving exactly as the mechanism predicts. A causal
+genotype injects donor-varying slope variance that the null model, fitted at
+<span class="arithmatex">\(\boldsymbol\beta = 0\)</span>, must absorb into <span class="arithmatex">\(\Sigma\)</span> — and it can only do so on
+coordinates where such variance exists.</p>
+<details class="note">
+<summary>Caveats for this result</summary>
+<ul>
+<li><strong>The cost is confined to lead SNPs, which is why it is recoverable.</strong> Since
+  the inflation appears only at the causal SNP, the two-pass strategy —
+  lock-screen genome-wide, then unlock-refit the lead SNP per gene — recovers
+  the 5–11 % at negligible extra cost. The locked screen is a screening
+  estimator, and reported effect sizes should come from the refit.</li>
+<li><strong>Pooling causal and null SNPs understates the cost roughly four-fold.</strong>
+  Three of the four evaluated SNPs per gene are null; pooling them gives a
+  ratio near 1.02 instead of 1.09. Any summary that does not split by SNP
+  class will misstate this.</li>
+<li><strong>Power loss, not calibration loss.</strong> A larger SE at a true signal is
+  conservative. Null-SNP ratios sit at 1.000, so the lock does not inflate
+  type I error — this is the right direction for a screen, but it does mean
+  borderline discoveries can be missed before the refit.</li>
+</ul>
+</details>
+<h3 id="43-speed">4.3 Speed<a class="headerlink" href="#43-speed" title="Permanent link">&para;</a></h3>
+<p><img alt="Speed comparison" src="../assets/benchmark/fig3_speed.png" /></p>
+<p><em>(A) seconds per SNP against cells per donor, both axes log. (B) seconds per
+gene against cis-window size, both axes log; line type is cells per donor.</em></p>
+<table>
+<thead>
+<tr>
+<th>cells/donor</th>
+<th>total cells</th>
+<th>arm 1 per SNP</th>
+<th>arm 2 per SNP</th>
+<th>arm 3 screen per SNP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>5,089</td>
+<td>0.909 s</td>
+<td>0.040 s</td>
+<td>2.0 × 10⁻⁵ s</td>
+</tr>
+<tr>
+<td>150</td>
+<td>14,865</td>
+<td>2.434 s</td>
+<td>0.039 s</td>
+<td>2.0 × 10⁻⁵ s</td>
+</tr>
+<tr>
+<td>400</td>
+<td>40,219</td>
+<td>7.407 s</td>
+<td>0.039 s</td>
+<td>1.9 × 10⁻⁵ s</td>
+</tr>
+</tbody>
+</table>
+<p>Panel A is the architectural result. The one-stage per-SNP cost grows close to
+linearly with the number of cells (≈ <span class="arithmatex">\(1.8\times10^{-4}\)</span> s per cell), while
+<strong>both two-stage arms are flat</strong>. Once Stage 1 has run, the SNP scan reads <span class="arithmatex">\(D\)</span>
+summary statistics and never touches a cell again. The lock itself is also flat
+in cells (0.061 / 0.067 / 0.061 s).</p>
+<p>Panel B separates the two mechanisms. Arm 1 and arm 2 both scale linearly in
+<span class="arithmatex">\(S\)</span>, offset by the per-SNP ratio (23× / 62× / 188× as cells grow). Arm 3 is
+nearly flat in <span class="arithmatex">\(S\)</span>, because the lock is paid once and the screen costs
+microseconds per SNP — giving a further 100–135× over arm 2 at <span class="arithmatex">\(S = 1000\)</span>.</p>
+<details class="note">
+<summary>Caveats for this result</summary>
+<ul>
+<li><strong>Projection, not measurement.</strong> Arms 1 and 2 were measured at 24 fits per
+  setting; <span class="arithmatex">\(S = 100\)</span> and <span class="arithmatex">\(S = 1000\)</span> multiply the measured per-SNP median by
+  <span class="arithmatex">\(S\)</span>. Per-SNP fits are independent and near-identical in cost, so the
+  projection is sound — but 1,000 one-stage fits were not run, and the
+  <code>src</code> column of <code>headtohead_speed.csv</code> labels every projected cell. Arm 3's
+  screen is timed directly at every <span class="arithmatex">\(S\)</span>.</li>
+<li><strong>There is a crossover, and DELTA loses it.</strong> At <span class="arithmatex">\(S = 1\)</span> the locked arm is
+  <em>slower</em> than per-SNP REML (ratio 0.9), because the lock is a fixed cost
+  with nothing to amortise over. The crossover sits between <span class="arithmatex">\(S = 1\)</span> and
+  <span class="arithmatex">\(S = 10\)</span>. The speed advantage is a claim about cis-window scans, not about
+  single-variant tests.</li>
+<li><strong>Single-threaded, and the screen is pure GEMM.</strong> A threaded BLAS would
+  shrink arm 3's screen further while barely touching the GLMM arms, so the
+  reported ratios are conservative with respect to hardware.</li>
+<li><strong>Stage 1 is charged un-amortised.</strong> Batching across genes roughly halves
+  it even at <span class="arithmatex">\(G = 6\)</span>, and the per-gene cost keeps falling at realistic <span class="arithmatex">\(G\)</span>,
+  so arm 2 and arm 3 totals are both pessimistic.</li>
+</ul>
+</details>
+<h3 id="44-projection-to-a-genome-wide-scan">4.4 Projection to a genome-wide scan<a class="headerlink" href="#44-projection-to-a-genome-wide-scan" title="Permanent link">&para;</a></h3>
+<p>15,000 genes × 1,000 cis-SNPs, single core, charging Stage 1 at the
+un-amortised single-gene figure:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>50 cells/donor</th>
+<th>150 cells/donor</th>
+<th>400 cells/donor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DELTA (locked)</strong></td>
+<td><strong>1.24 h</strong></td>
+<td><strong>1.25 h</strong></td>
+<td><strong>1.65 h</strong></td>
+</tr>
+<tr>
+<td>two-stage, per-SNP <span class="arithmatex">\(\Sigma\)</span></td>
+<td>7.0 days</td>
+<td>6.8 days</td>
+<td>6.8 days</td>
+</tr>
+<tr>
+<td>one-stage</td>
+<td>158 days</td>
+<td>1.16 years</td>
+<td>3.52 years</td>
+</tr>
+</tbody>
+</table>
+<p>DELTA's total barely moves as the data triples in size, while the one-stage
+total triples with it. Batched Stage 1 would bring DELTA under an hour.</p>
+<details class="note">
+<summary>Caveats for this result</summary>
+<ul>
+<li>These figures inherit the projection in §4.3 and additionally assume the
+  per-gene cost is constant across genes. It is not: low-count genes converge
+  more slowly. That optimism applies to all three arms, but not necessarily
+  equally.</li>
+<li>Single core. All three arms parallelise trivially over genes, so the
+  <em>ratios</em> are the durable quantity and the absolute times are not.</li>
+</ul>
+</details>
+<hr />
+<h2 id="reproducing">Reproducing<a class="headerlink" href="#reproducing" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Rscript<span class="w"> </span>delta_speed.R<span class="w"> </span>quick<span class="w">    </span><span class="c1"># small grid, to check timing</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Rscript<span class="w"> </span>delta_speed.R<span class="w">          </span><span class="c1"># full grid as reported above</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Rscript<span class="w"> </span>plot_benchmark.R<span class="w">       </span><span class="c1"># writes figures to docs/assets/benchmark/</span>
+</span></code></pre></div>
+<p><code>delta_speed.R</code> writes <code>headtohead_speed.csv</code>,
+<code>headtohead_equivalence.csv</code> and <code>headtohead_equivalence_raw.csv</code>;
+<code>plot_benchmark.R</code> reads the first and third of those.</p>
+<p>Requires <code>RTMB</code>. <code>glmGamPoi</code> is used for Stage 1 when available, otherwise a
+batched NB-IRLS fallback (the run above used the fallback).</p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../notation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Notation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Notation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sigma_calibration/" class="md-footer__link md-footer__link--next" aria-label="Next: Impact of random slope in simulation">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Impact of random slope in simulation
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1208 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Methods notes for differential-expression-linked-to-alleles QTL analysis">
+      
+      
+        <meta name="author" content="Lifan Liang">
+      
+      
+        <link rel="canonical" href="https://LifanLiang.github.io/eqtl_methods_z/OneK1K_sigma_results/">
+      
+      
+      
+        <link rel="prev" href="../sigma_calibration/">
+      
+      
+        <link rel="next" href="../delta_workflow/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.1">
+    
+    
+      
+        <title>Existence of donor-specific contextual effects in real data - DeltaQTL</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.0006804e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="DeltaQTL" class="md-header__button md-logo" aria-label="DeltaQTL" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DeltaQTL
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Existence of donor-specific contextual effects in real data
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="DeltaQTL" class="md-nav__button md-logo" aria-label="DeltaQTL" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DeltaQTL
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NB-delta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Negative Binomial model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Simulation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sigma_calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Impact of random slope in simulation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Existence of donor-specific contextual effects in real data
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Existence of donor-specific contextual effects in real data
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-data-and-parameter-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Data and parameter settings
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Data and parameter settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-cells-donors-and-contexts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Cells, donors and contexts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-gene-and-donor-quality-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.2 Gene and donor quality control
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-stage-1-per-donor-negative-binomial-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.3 Stage 1: per-donor negative-binomial regression
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-stage-2-nuisance-design-and-the-null-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.4 Stage 2: nuisance design and the null-lock
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-genotypes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.5 Genotypes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-permutation-scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.6 Permutation scheme
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-result-1-sigma-is-non-zero-in-real-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Result 1 — Sigma is non-zero in real data
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Result 1 — Sigma is non-zero in real data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#robustness-to-a-freed-depth-exponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Robustness to a freed depth exponent
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-result-2-the-intercept-only-model-is-anti-conservative-the-diagonal-is-calibrated" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Result 2 — the intercept-only model is anti-conservative; the diagonal is calibrated
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-result-3-the-consequences-on-real-genotypes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Result 3 — the consequences on real genotypes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-computational-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Computational cost
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-is-and-is-not-established" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. What is and is not established
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delta_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow chart for real data application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-data-and-parameter-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Data and parameter settings
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Data and parameter settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-cells-donors-and-contexts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Cells, donors and contexts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-gene-and-donor-quality-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.2 Gene and donor quality control
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-stage-1-per-donor-negative-binomial-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.3 Stage 1: per-donor negative-binomial regression
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-stage-2-nuisance-design-and-the-null-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.4 Stage 2: nuisance design and the null-lock
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-genotypes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.5 Genotypes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-permutation-scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.6 Permutation scheme
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-result-1-sigma-is-non-zero-in-real-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Result 1 — Sigma is non-zero in real data
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Result 1 — Sigma is non-zero in real data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#robustness-to-a-freed-depth-exponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Robustness to a freed depth exponent
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-result-2-the-intercept-only-model-is-anti-conservative-the-diagonal-is-calibrated" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Result 2 — the intercept-only model is anti-conservative; the diagonal is calibrated
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-result-3-the-consequences-on-real-genotypes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Result 3 — the consequences on real genotypes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-computational-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Computational cost
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-is-and-is-not-established" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. What is and is not established
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="donor-random-slopes-are-necessary-for-calibrated-dynamic-eqtl-testing">Donor random slopes are necessary for calibrated dynamic-eQTL testing<a class="headerlink" href="#donor-random-slopes-are-necessary-for-calibrated-dynamic-eqtl-testing" title="Permanent link">&para;</a></h1>
+<p>OneK1K B cells, chromosome 22, B-cell pseudotime</p>
+<hr />
+<h2 id="1-data-and-parameter-settings">1. Data and parameter settings<a class="headerlink" href="#1-data-and-parameter-settings" title="Permanent link">&para;</a></h2>
+<h3 id="11-cells-donors-and-contexts">1.1 Cells, donors and contexts<a class="headerlink" href="#11-cells-donors-and-contexts" title="Permanent link">&para;</a></h3>
+<p>B cells from the OneK1K cohort were restricted to cells assigned to the
+principal Slingshot lineage, leaving <strong>123,480 cells from 980 donors</strong>
+(median 126 cells per donor).</p>
+<p>The cellular context is B-cell pseudotime, entered as an orthogonal polynomial
+basis of degree 2, <code>poly(t, 2)</code>, computed once on the pooled pseudotime of all
+retained cells. Because <code>poly()</code> returns columns with unit <em>total</em> sum of
+squares, each entry is O(N^-&frac12;); we therefore rescaled both columns by sqrt(N)
+so that each has unit per-cell standard deviation. This is an exact
+reparameterisation of Theta and V, but it places Sigma in interpretable units —
+<code>Sigma_kk</code> is the variance of the donor-specific log-fold-change per 1 SD of
+basis coordinate k — and keeps the REML log-variance parameters at O(1).</p>
+<p>Raw monomials (t, t^2) were deliberately <strong>not</strong> used: they are strongly
+collinear globally and near-singular within donors whose cells occupy a narrow
+pseudotime window.</p>
+<p>The three forwarded coordinates are therefore (intercept, linear pseudotime,
+quadratic pseudotime), K1 = 3.</p>
+<h3 id="12-gene-and-donor-quality-control">1.2 Gene and donor quality control<a class="headerlink" href="#12-gene-and-donor-quality-control" title="Permanent link">&para;</a></h3>
+<p>Genes were restricted to chr22 protein-coding genes (GENCODE v19, matching the
+hg19 genotype build) and required to satisfy all of:</p>
+<ul>
+<li>non-zero in at least 5% of cells,</li>
+<li>mean count per cell at least 0.05,</li>
+<li>at least 5 expressing cells in at least 80% of donors.</li>
+</ul>
+<p><strong>59 genes</strong> passed.</p>
+<p>Donor QC is applied <em>per gene</em>, not globally, because Stage 1 fits an
+independent NB regression within each donor. A donor-gene fit is retained only
+if the donor has at least 20 cells and at least 5 total counts for that gene,
+and if the resulting coefficient covariance is finite and positive-definite.
+The number of usable donors therefore varies by gene, from <strong>809 to 979</strong>.
+Genes with fewer than 50 usable donors were dropped before the null-lock (none
+were, at this scale).</p>
+<h3 id="13-stage-1-per-donor-negative-binomial-regression">1.3 Stage 1: per-donor negative-binomial regression<a class="headerlink" href="#13-stage-1-per-donor-negative-binomial-regression" title="Permanent link">&para;</a></h3>
+<p>Within donor d,</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>y_i ~ NB(mu_i, alpha_g),   log mu_i = log s_i + sum_k X_ik Delta_dk + Z_i xi_d
+</span></code></pre></div>
+<ul>
+<li><strong>Size factors</strong> <code>s_i</code> are total UMI counts from the <em>full</em> transcriptome
+  (<code>nCount_RNA</code>), divided by their median across all retained cells. They are
+  normalised once globally, never per donor: per-donor normalisation would move
+  donor-level depth differences out of the offset and into the intercept
+  coordinate.</li>
+<li><strong>Overdispersion</strong> uses a <strong>two-pass pooled</strong> scheme. Pass 1 fits alpha per
+  donor per gene; pass 2 takes the per-gene median on the log scale and refits
+  every donor at that shared value. Per-donor alpha was rejected because it
+  degenerates toward the Poisson boundary at low counts, which shrinks V_d and
+  pushes residual variation that V_d should absorb into Sigma instead. The
+  pooled convention also matches the one-stage comparator and existing methods.</li>
+<li><strong>Cell-level covariate</strong> is mitochondrial percentage, centred and scaled
+  globally. Detection rate was excluded as near-collinear with log s_i, whose
+  coefficient is already fixed at 1 by the offset.</li>
+</ul>
+<p>Stage 1 returns, per donor and gene, the K1-vector Theta_d of context
+coefficients and its design-based covariance V_d.</p>
+<h3 id="14-stage-2-nuisance-design-and-the-null-lock">1.4 Stage 2: nuisance design and the null-lock<a class="headerlink" href="#14-stage-2-nuisance-design-and-the-null-lock" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Theta_d ~ MVN(H_d B, Sigma + V_d)
+</span></code></pre></div>
+<p>Donor-level covariates H_d are intercept, age, sex, 6 genotype PCs and 10 PEER
+factors (19 columns), each interacted with all K1 coordinates, giving 57
+nuisance fixed effects. Continuous covariates are standardised.</p>
+<p>Sigma is estimated <strong>once per gene under the null</strong> (no genotype) by REML in
+RTMB: the fixed effects are declared random with a flat prior, so the Laplace
+integral over them is exact and the outer optimisation maximises the restricted
+likelihood. Two structures were fitted on every gene, with everything else held
+identical:</p>
+<ul>
+<li><strong>free diagonal</strong> — three free variances (intercept, linear, quadratic);</li>
+<li><strong>intercept-only</strong> — slope variances constrained to zero. This is the exact
+  two-stage analogue of the random-intercept-only mixed model used by existing
+  dynamic-eQTL methods: the slope coordinates then draw their weight purely
+  from the sampling covariance V_d.</li>
+</ul>
+<p>Log-variance parameters were bounded to [-20, 20] (exp(-20) is numerically
+zero, so a genuine zero variance remains reachable) and non-converged fits were
+retried from a cold start.</p>
+<h3 id="15-genotypes">1.5 Genotypes<a class="headerlink" href="#15-genotypes" title="Permanent link">&para;</a></h3>
+<p>chr22 genotypes were filtered to MAF &gt;= 5% and missingness &lt;= 2% in PLINK with
+<code>--keep-allele-order</code>, exported as A1 dosages, and mean-imputed per SNP. Each
+gene's cis window is &plusmn; 1 Mb around the GENCODE v19 TSS, giving <strong>2,487 to
+4,655 SNPs per gene</strong> (mean ~3,500).</p>
+<h3 id="16-permutation-scheme">1.6 Permutation scheme<a class="headerlink" href="#16-permutation-scheme" title="Permanent link">&para;</a></h3>
+<p>Permutation makes the null <strong>true by construction</strong> while preserving the LD
+structure of the cis window, the per-donor Theta and V, and the donor-level
+nuisance design.</p>
+<p>For each gene:</p>
+<ol>
+<li>Genotypes were residualised against the donor nuisance design H_d. This is
+   immaterial for the real screen (which profiles H_d out per SNP anyway) but
+   prevents a permuted genotype from acquiring a spurious correlation with H_d.</li>
+<li>The <strong>donor-to-genotype assignment</strong> was permuted by shuffling the rows of
+   the residualised dosage matrix, keeping the whole cis window intact so that
+   LD is preserved within each replicate.</li>
+<li>The locked Sigma was <strong>reused across replicates without re-estimation</strong>.
+   This is valid, and is what makes the whole procedure affordable: Sigma was
+   estimated under beta = 0 from Theta and V alone, and a genotype permutation
+   changes neither.</li>
+<li>500 replicates per gene, with a random subsample of 200 cis-SNPs per gene.
+   Calibration is a property of the test, not of the window size.</li>
+</ol>
+<p><strong>Nominal per-SNP p-values were collected, not min-p.</strong> Min-p over S correlated
+SNPs is not uniform under the null — that is why FastQTL fits a Beta to it — so
+its uniformity is the wrong yardstick for a size claim.</p>
+<p>Because SNPs within a window are in LD, p-values within a replicate are
+dependent. Rejection rates were therefore computed <strong>per replicate</strong> and
+averaged across replicates, which are independent. KS uniformity was assessed
+on one randomly chosen SNP per replicate.</p>
+<p>Thirteen genes entered the calibration run: those with both slope variances
+identified away from the optimiser boundary and with both Sigma structures
+converged. These are the genes where the two structures actually differ.</p>
+<hr />
+<h2 id="2-result-1-sigma-is-non-zero-in-real-data">2. Result 1 — Sigma is non-zero in real data<a class="headerlink" href="#2-result-1-sigma-is-non-zero-in-real-data" title="Permanent link">&para;</a></h2>
+<p>Per gene, the free-diagonal and intercept-only fits were compared by likelihood
+ratio test on 2 degrees of freedom (the two slope variances). Both are REML
+with an identical fixed-effect design, so the likelihoods are comparable.
+Variance components are tested at the boundary of the parameter space, where
+the null is a mixture of chi-squares; the plain 2-df p-value is therefore
+<strong>conservative</strong>, which is the correct direction to err.</p>
+<p><strong>Nine of 59 genes reject at BH 5%</strong>: ENSG00000254709, ENSG00000100097,
+ENSG00000100316, ENSG00000128218, ENSG00000100300, ENSG00000099956,
+ENSG00000128340, ENSG00000100055, ENSG00000128245.</p>
+<p>Donor slope standard deviations in the significant genes range from about 1.3%
+to 26% on the log scale per 1 SD of basis coordinate.</p>
+<p>Two features of the result matter more than the count:</p>
+<p><strong>Significance and identifiability coincide.</strong> Of the 14 genes whose slope
+variances are both identified away from the boundary, 8 are significant; of the
+45 genes with at least one coordinate at the clamp, only ENSG00000128245 is
+(and there the linear coordinate is identified, so it is effectively a 1-df
+signal passing a 2-df threshold). The test is not picking up optimiser noise.</p>
+<p><strong>The detection limit tracks expression, not effect size.</strong> Non-boundary genes
+average 958 usable donors against 905 for boundary genes, and the strongest
+signals come from the best-powered genes — ENSG00000100316 detects slope SDs of
+only 1.3% at p = 3e-31. A well-covered gene detects tiny Sigma_slope; a sparse
+gene does not detect a large one. The defensible claim is therefore <strong>Sigma is
+detectably non-zero wherever there is power to detect it</strong>, and the 45 zeros are
+a sensitivity limit rather than evidence against slope heterogeneity.</p>
+<h3 id="robustness-to-a-freed-depth-exponent">Robustness to a freed depth exponent<a class="headerlink" href="#robustness-to-a-freed-depth-exponent" title="Permanent link">&para;</a></h3>
+<p>A natural objection is that residual sequencing-depth dependence, not response
+heterogeneity, produces Sigma_slope — and that the cheaper remedy would be to
+free the depth coefficient rather than add a random slope. We refitted with
+<code>log s_i</code> retained as the offset <em>and</em> <code>(log s_i - mean)</code> added to the covariate
+block, so the fitted exponent is 1 + xi_d rather than exactly 1.</p>
+<p>Across the 9 genes comparable in both runs, median slope SD ratios were 0.93
+(linear) and 0.81 (quadratic); all 9 LRTs decreased (sign test p = 0.004), and
+BH 5% hits fell from 9 to 5. <strong>Depth is a real but minority contributor.</strong>
+Critically, the genes carrying the calibration result below moved by 1-12%:
+ENSG00000254709, ENSG00000100097 and ENSG00000100316 are essentially unchanged.
+What drops out is the marginal half of the hit list.</p>
+<hr />
+<h2 id="3-result-2-the-intercept-only-model-is-anti-conservative-the-diagonal-is-calibrated">3. Result 2 — the intercept-only model is anti-conservative; the diagonal is calibrated<a class="headerlink" href="#3-result-2-the-intercept-only-model-is-anti-conservative-the-diagonal-is-calibrated" title="Permanent link">&para;</a></h2>
+<p>Permutation Type I error, pooled over 13 genes (200 SNPs x 500 replicates each):</p>
+<table>
+<thead>
+<tr>
+<th>coordinate</th>
+<th>free-diagonal Sigma</th>
+<th>intercept-only Sigma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>intercept</td>
+<td>0.0504</td>
+<td>0.0508</td>
+</tr>
+<tr>
+<td>pseudotime, linear</td>
+<td>0.0469</td>
+<td>0.1078</td>
+</tr>
+<tr>
+<td>pseudotime, quadratic</td>
+<td>0.0482</td>
+<td>0.1264</td>
+</tr>
+<tr>
+<td>joint (3 df)</td>
+<td>0.0503</td>
+<td>0.1367</td>
+</tr>
+</tbody>
+</table>
+<p>Nominal size is 0.05.</p>
+<p><strong>The internal control passes.</strong> The intercept-only model is calibrated to three
+decimal places on the intercept coordinate — where its variance component is
+free — and inflated two- to threefold on exactly the coordinates whose variance
+it constrains to zero. This contrast rules out the nuisance design or V_d
+misspecification as the explanation: the gap is attributable to the Sigma
+structure alone.</p>
+<p><strong>The tail is substantially worse than the centre.</strong> At nominal 0.001 the
+intercept-only model rejects at 0.0173 (linear, 17x), 0.0308 (quadratic, 31x)
+and 0.0372 (joint, 37x). Dynamic-eQTL mapping operates in the tail, so this is
+the practically relevant figure, and it shows the inflation worsens precisely
+where multiple-testing correction is applied.</p>
+<p><strong>The inflation scales with the omitted variance.</strong> Per-gene joint-test Type I
+error ranges from 0.654 for ENSG00000254709 (slope SDs 0.13 and 0.26) down to
+~0.053 for genes with slope SDs near 0.01 — essentially calibrated. The
+monotone relationship between Sigma_slope and inflation supports the mechanism,
+not merely the association.</p>
+<p>KS uniformity agrees: 3 of 52 gene-by-coordinate combinations reject at 0.05
+under the free diagonal (5.8%, nominal) against 25 of 52 under intercept-only.</p>
+<p><strong>The free diagonal is slightly conservative on the slope coordinates</strong>:
+0.0469 &plusmn; 0.0012 on the linear coordinate is 2.6 SE below nominal, and the
+quadratic is 1.6 SE below. The joint test is clean at 0.0503 &plusmn; 0.0009. This is
+the expected consequence of holding a Sigma estimated at finite D as if known,
+which inflates W_d^-1 slightly. It is small and in the safe direction.</p>
+<hr />
+<h2 id="4-result-3-the-consequences-on-real-genotypes">4. Result 3 — the consequences on real genotypes<a class="headerlink" href="#4-result-3-the-consequences-on-real-genotypes" title="Permanent link">&para;</a></h2>
+<p>Running the same cis screen on unpermuted genotypes under both structures:</p>
+<p><strong>(a) The joint p-value is smaller under intercept-only for all 13 genes.</strong>
+Under equal calibration this is a coin flip per gene, so 13/13 is a sign test
+at p = 1.2e-4. A merely <em>different</em> working covariance would scatter in both
+directions; a uniformly anti-conservative one looks exactly like this.</p>
+<p><strong>(b) One gene changes significance status.</strong> For ENSG00000254709 the quadratic
+interaction coordinate gives p = 0.057 under the free diagonal and
+p = 2.9e-19 under intercept-only — seventeen orders of magnitude from a
+variance-structure change alone. At a Bonferroni threshold over its 3,632
+cis-SNPs this is the difference between no dynamic effect and a decisive one.
+Its permutation Type I error under intercept-only is 0.654, so this is
+inflation, not power. The discovery-count gap for the same gene (1,183 SNPs at
+p &lt; 1e-4 under intercept-only against 29 under the free diagonal) must be read
+only alongside that Type I figure.</p>
+<p><strong>&copy; Two genes change lead SNP</strong> — arguably the more damaging failure.
+ENSG00000254709 (rs2856876 -&gt; rs73158766) and ENSG00000100055
+(22:38449394:A:G -&gt; rs12170237) nominate different lead cis-variants under the
+two structures. A miscalibrated working covariance does not merely shift
+significance thresholds; it changes <strong>which variant</strong> is carried forward, and
+therefore propagates into fine-mapping and colocalisation. A credible set built
+on the intercept-only screen can centre on a different variant than one built
+on the correctly specified model, and no amount of threshold adjustment
+recovers from that.</p>
+<hr />
+<h2 id="5-computational-cost">5. Computational cost<a class="headerlink" href="#5-computational-cost" title="Permanent link">&para;</a></h2>
+<p>Measured on one gene (3,000 cis-SNPs, 980 donors, 123,480 cells), single core:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>fixed cost per gene</th>
+<th>marginal cost per SNP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one-stage NB-GLMM (per-SNP refit)</td>
+<td>—</td>
+<td>2,589 s</td>
+</tr>
+<tr>
+<td>two-stage (this work)</td>
+<td>8.32 s null-lock</td>
+<td>0.55 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Five one-stage fits all converged (<code>nlminb</code> relative convergence; 700-840
+iterations; per-fit median 2,589 s, sd 208 s), warm-started from the two-stage
+Sigma and pooled dispersion. The marginal per-SNP ratio is ~4.7e6.</p>
+<p>For context, CASTIE reports a median of 55 s per SNP-gene pair on one core on
+the same cohort, and CellRegMap 57 min. Across chr22 (206,500 gene-SNP pairs)
+that is ~132 core-days for CASTIE and ~17 core-years for the one-stage NB-GLMM.</p>
+<blockquote>
+<p><strong>TO FILL IN.</strong> The two-stage total must include Stage 1, which is the
+dominant two-stage cost and is missing from the automated figure printed by
+the benchmark script. Take the Stage 1 elapsed time from the Sigma run log
+and recompute <code>total = Stage1 + 59 x (lock + screen)</code>. The headline
+comparison should be against CASTIE, not against our own one-stage
+implementation: the latter is the exact-estimand reference establishing that
+the locked estimator recovers the full mixed model, not a speed competitor.</p>
+</blockquote>
+<hr />
+<h2 id="6-what-is-and-is-not-established">6. What is and is not established<a class="headerlink" href="#6-what-is-and-is-not-established" title="Permanent link">&para;</a></h2>
+<p><strong>Established.</strong> On the real OneK1K B-cell pseudotime design, a
+random-intercept-only donor covariance has a Type I error of 2-3x nominal at
+alpha = 0.05 and up to 37x in the tail for context-interaction tests; the
+inflation scales with the omitted slope variance; and the free-diagonal Sigma
+that DELTA estimates is calibrated, marginally conservative on the slope
+coordinates. This holds regardless of whether Sigma_slope reflects biology,
+cell-type composition, or pseudotime scale distortion — the calibration argument
+never requires adjudicating that question.</p>
+<p><strong>Not established.</strong></p>
+<ul>
+<li>Whether Sigma_slope is biological. Composition (donor-varying plasma-cell or
+  activated-B fraction tracking trajectory position) remains the most likely
+  explanation for ENSG00000254709, whose inflation is an order of magnitude
+  beyond any other gene. Headline figures should use the pooled or median gene
+  rather than resting on this outlier.</li>
+<li>The permutation calibration was computed on the <strong>original</strong>, offset-only
+  Stage 1. It should be repeated on the depth-adjusted Stage 1 before
+  publication, since the gene entry filter admits a slightly different set and a
+  reader who raised the depth question will want the Type I table under the
+  adjusted model.</li>
+<li>Generalisation beyond chr22 and beyond B cells.</li>
+<li>ENSG00000100097 was excluded from the calibration set by the convergence
+  filter despite having the second-largest LRT (444). It should be refit, by
+  additional starts or an unstructured Sigma, and either included or explicitly
+  reported as dropped.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../sigma_calibration/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Impact of random slope in simulation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Impact of random slope in simulation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../delta_workflow/" class="md-footer__link md-footer__link--next" aria-label="Next: Workflow chart for real data application">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Workflow chart for real data application
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

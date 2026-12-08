@@ -27,3 +27,10 @@ jobs:
           path: site
       - uses: actions/deploy-pages@v5
         id: deployment
+markdown_extensions:
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format

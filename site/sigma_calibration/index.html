@@ -1,0 +1,1255 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="What ignoring or over-simplifying Sigma costs in type I error, FDR and power">
+      
+      
+        <meta name="author" content="Lifan Liang">
+      
+      
+        <link rel="canonical" href="https://LifanLiang.github.io/eqtl_methods_z/sigma_calibration/">
+      
+      
+      
+        <link rel="prev" href="../simulation/">
+      
+      
+        <link rel="next" href="../OneK1K_sigma_results/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.1">
+    
+    
+      
+        <title>Calibration under mis-modelled biological covariance - DeltaQTL</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.0006804e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="DeltaQTL" class="md-header__button md-logo" aria-label="DeltaQTL" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DeltaQTL
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Calibration under mis-modelled biological covariance
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="DeltaQTL" class="md-nav__button md-logo" aria-label="DeltaQTL" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DeltaQTL
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NB-delta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Negative Binomial model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Simulation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Impact of random slope in simulation
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Impact of random slope in simulation
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-generative-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Generative process
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Generative process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-swept-quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The swept quantity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signal-strength" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Signal strength
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-three-arms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. The three arms
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The three arms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-figure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.1 The figure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-delta-is-calibrated-across-the-whole-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.2 DELTA is calibrated across the whole range
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-the-random-intercept-design-inflates-p-values-with-a-doseresponse" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3 The random-intercept design inflates p-values, with a dose–response
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-the-scalar-shortcut-fails-in-both-directions-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.4 The scalar shortcut fails in both directions at once
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reproducing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OneK1K_sigma_results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Existence of donor-specific contextual effects in real data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delta_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow chart for real data application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-generative-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Generative process
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Generative process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-swept-quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The swept quantity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signal-strength" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Signal strength
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-three-arms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. The three arms
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The three arms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-figure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.1 The figure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-delta-is-calibrated-across-the-whole-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.2 DELTA is calibrated across the whole range
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-the-random-intercept-design-inflates-p-values-with-a-doseresponse" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3 The random-intercept design inflates p-values, with a dose–response
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-the-scalar-shortcut-fails-in-both-directions-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.4 The scalar shortcut fails in both directions at once
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reproducing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="calibration-under-mis-modelled-biological-covariance">Calibration under mis-modelled biological covariance<a class="headerlink" href="#calibration-under-mis-modelled-biological-covariance" title="Permanent link">&para;</a></h1>
+<p>DELTA estimates a donor-level biological covariance <span class="arithmatex">\(\Sigma\)</span> across context
+coordinates. This page asks what happens when that covariance is <strong>omitted</strong> or
+<strong>over-simplified</strong>, which is what existing single-cell eQTL methods do. Three
+treatments of <span class="arithmatex">\(\Sigma\)</span> are compared on identical data while the ratio of
+biological to sampling variance is swept.</p>
+<p>Produced by <code>calibration_sigma.R</code>; figure by <code>plot_calibration.R</code>.</p>
+<hr />
+<h2 id="1-generative-process">1. Generative process<a class="headerlink" href="#1-generative-process" title="Permanent link">&para;</a></h2>
+<p>The generator is the one described on the
+<a href="../two-stage-benchmark/">two-stage benchmark page</a> — negative binomial counts
+with a log link, size factor as a fixed offset, donor random effects on the
+intercept and context slopes, and genotype PC1 correlated with the causal
+dosage. Only the differences are listed here.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>benchmark page</th>
+<th>this experiment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>donors <span class="arithmatex">\(D\)</span></td>
+<td>100</td>
+<td><strong>982</strong> (OneK1K scale)</td>
+</tr>
+<tr>
+<td>cells per donor</td>
+<td>swept 50 / 150 / 400</td>
+<td><strong>fixed at ~100</strong> (OneK1K B cells)</td>
+</tr>
+<tr>
+<td>genes <span class="arithmatex">\(G\)</span></td>
+<td>6, all causal</td>
+<td><strong>120, of which 60 causal</strong></td>
+</tr>
+<tr>
+<td>cis-SNPs <span class="arithmatex">\(S\)</span></td>
+<td>1–1000</td>
+<td><strong>20</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\bf\beta\)</span></td>
+<td><span class="arithmatex">\((0.30,\ 0,\ 0.35)\)</span></td>
+<td><span class="arithmatex">\((0.12,\ 0,\ 0.12)\)</span></td>
+</tr>
+<tr>
+<td>baseline rate</td>
+<td>1.5</td>
+<td>1.2</td>
+</tr>
+<tr>
+<td>swept quantity</td>
+<td>cells, <span class="arithmatex">\(S\)</span></td>
+<td><strong><span class="arithmatex">\(\Sigma_{kk}/\bar V_{kk}\)</span></strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-swept-quantity">The swept quantity<a class="headerlink" href="#the-swept-quantity" title="Permanent link">&para;</a></h3>
+<p>The one genuinely new element is that the biological slope variance is
+calibrated <strong>against the measured design-base variance</strong> rather than fixed at an
+arbitrary value. A pilot Stage 1 is run first with zero slope variance to
+measure</p>
+<div class="arithmatex">\[\bar V_{kk} = \frac{1}{D}\sum_d \big[V_d\big]_{kk}, \qquad k \in \text{context coordinates}\]</div>
+<p>and the generative slope SD for a target ratio <span class="arithmatex">\(r\)</span> is then set to
+<span class="arithmatex">\(\sqrt{r\,\bar V_{kk}}\)</span>. The donor random <strong>intercept</strong> variance is held fixed at
+<span class="arithmatex">\(\Sigma_{00} = 0.25\)</span> throughout, so <strong>only the slope variance moves</strong> — which is
+precisely the quantity the first arm denies exists.</p>
+<div class="arithmatex">\[r = \frac{\Sigma_{kk}}{\bar V_{kk}} \in \{0,\ 0.25,\ 0.5,\ 1,\ 2,\ 4\}\]</div>
+<p>The achieved ratio is measured on each run rather than assumed, and came out at
+0, 0.26, 0.53, 1.05, 2.13, 4.16. Back-solving from the reported standard errors
+gives <span class="arithmatex">\(\bar V_{kk} \approx 0.0164\)</span>, which reproduces every observed SE to within
+4 %.</p>
+<p><span class="arithmatex">\(r = 0\)</span> is the built-in control: there the first arm's assumption is exactly
+true, so all three arms must agree.</p>
+<h3 id="signal-strength">Signal strength<a class="headerlink" href="#signal-strength" title="Permanent link">&para;</a></h3>
+<p>With <span class="arithmatex">\(\bf\beta\)</span> fixed across the sweep, total genetic PVE on the latent
+log scale drifts slightly downward as the random-slope variance grows:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(r\)</span></th>
+<th>0</th>
+<th>0.26</th>
+<th>0.53</th>
+<th>1.05</th>
+<th>2.13</th>
+<th>4.16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>genetic PVE</td>
+<td>3.40 %</td>
+<td>3.34 %</td>
+<td>3.29 %</td>
+<td>3.19 %</td>
+<td>3.01 %</td>
+<td>2.70 %</td>
+</tr>
+<tr>
+<td>of which dynamic</td>
+<td>2.21 %</td>
+<td>2.17 %</td>
+<td>2.14 %</td>
+<td>2.07 %</td>
+<td>1.96 %</td>
+<td>1.75 %</td>
+</tr>
+</tbody>
+</table>
+<p>The 21 % relative drift is small because the fixed donor random intercept
+accounts for 49–60 % of total latent variance and dominates the denominator.
+The direction matters: signal <em>weakens</em> slightly as <span class="arithmatex">\(r\)</span> grows, so any inflation
+reported below is a conservative estimate.</p>
+<hr />
+<h2 id="2-the-three-arms">2. The three arms<a class="headerlink" href="#2-the-three-arms" title="Permanent link">&para;</a></h2>
+<p>All three share one Stage 1, one nuisance design and one set of genotypes. The
+only difference is how the donor-level biological covariance is modelled.</p>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Model for <span class="arithmatex">\(\Sigma\)</span></th>
+<th>Free parameters</th>
+<th>Corresponds to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(1) random intercept</strong></td>
+<td><span class="arithmatex">\(\mathrm{diag}(\sigma_0^2,\ 0,\ \dots,\ 0)\)</span></td>
+<td>1</td>
+<td>Nathan et al. PME-style designs</td>
+</tr>
+<tr>
+<td><strong>(2) scalar × V</strong></td>
+<td><span class="arithmatex">\(\Sigma_d = \phi\,V_d\)</span></td>
+<td>1</td>
+<td>CellRegMap / CASTIE-style designs</td>
+</tr>
+<tr>
+<td><strong>(3) free diagonal</strong></td>
+<td><span class="arithmatex">\(\mathrm{diag}(\sigma_0^2,\ \dots,\ \sigma_K^2)\)</span></td>
+<td><span class="arithmatex">\(K_1\)</span></td>
+<td>DELTA</td>
+</tr>
+</tbody>
+</table>
+<p>Arm 1 allows donors to differ in baseline expression but asserts they are
+identical in context <em>response</em>. Arm 2 admits context random effects but gives
+them a single variance component multiplied by a shape <strong>taken from the design</strong>
+rather than estimated — <span class="arithmatex">\(V_d\)</span>'s shape is the context cross-product structure,
+the same assumption CellRegMap makes with <span class="arithmatex">\(v_1\!\cdot\!K \odot EE^{T}\)</span>. Arm 3
+measures one variance per coordinate.</p>
+<h3 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h3>
+<p>Genomic-control <span class="arithmatex">\(\lambda\)</span> and type I error at <span class="arithmatex">\(\alpha = 0.05\)</span> are computed <strong>on
+null-gene tests only</strong> (60 genes × 20 SNPs = 1,200 per cell), because null SNPs
+inside causal genes carry null-lock self-absorption, a separate effect reported
+separately. FDR and power use Benjamini–Hochberg at <span class="arithmatex">\(q &lt; 0.05\)</span> over all 2,400
+tests on the signal coordinate, where a true positive is (causal gene) ×
+(causal SNP).</p>
+<hr />
+<h2 id="3-results">3. Results<a class="headerlink" href="#3-results" title="Permanent link">&para;</a></h2>
+<h3 id="31-the-figure">3.1 The figure<a class="headerlink" href="#31-the-figure" title="Permanent link">&para;</a></h3>
+<p><img alt="QQ plots of null p-values by coordinate and Sigma/V ratio" src="../assets/benchmark/fig_qq_sigma.png" /></p>
+<p><em>Null-gene p-values against the uniform expectation. Columns are coordinates
+(intercept, context 1 with true effect zero, context 2 the signal coordinate);
+rows are the biological-to-sampling variance ratio. Grey band is the pointwise
+95 % interval under the null; dashed line is <span class="arithmatex">\(y = x\)</span>. <span class="arithmatex">\(\lambda\)</span> is printed per
+arm per panel.</em></p>
+<p>Read the figure by column rather than by row. <strong>Arm 3 (blue) tracks the diagonal
+in all nine panels.</strong> Arm 1 (red) sits on the diagonal in the top row and lifts
+progressively off it in the two context columns as <span class="arithmatex">\(r\)</span> grows, while staying on
+the diagonal in the intercept column. Arm 2 (orange) does the opposite and does
+it at every ratio: far above the diagonal in the intercept column, far below it
+in both context columns.</p>
+<h3 id="32-delta-is-calibrated-across-the-whole-range">3.2 DELTA is calibrated across the whole range<a class="headerlink" href="#32-delta-is-calibrated-across-the-whole-range" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(r\)</span></th>
+<th>0</th>
+<th>1.05</th>
+<th>4.16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\lambda\)</span> intercept / ctx1 / signal</td>
+<td>1.006 / 1.036 / 1.016</td>
+<td>1.016 / 0.986 / 1.092</td>
+<td>0.971 / 0.972 / 1.011</td>
+</tr>
+<tr>
+<td>type I intercept / ctx1 / signal</td>
+<td>0.055 / 0.038 / 0.041</td>
+<td>0.045 / 0.041 / 0.056</td>
+<td>0.044 / 0.044 / 0.048</td>
+</tr>
+<tr>
+<td>FDR at BH 0.05</td>
+<td>0.016</td>
+<td>0.077</td>
+<td>0.077</td>
+</tr>
+</tbody>
+</table>
+<p>Over the full six-ratio grid, all eighteen <span class="arithmatex">\(\lambda\)</span> values fall within
+0.88–1.20 and type I error never leaves 0.037–0.058. FDR is controlled at every
+ratio.</p>
+<h3 id="33-the-random-intercept-design-inflates-p-values-with-a-doseresponse">3.3 The random-intercept design inflates p-values, with a dose–response<a class="headerlink" href="#33-the-random-intercept-design-inflates-p-values-with-a-doseresponse" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(r\)</span></th>
+<th>0</th>
+<th>0.26</th>
+<th>0.53</th>
+<th>1.05</th>
+<th>2.13</th>
+<th>4.16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\lambda\)</span> signal</td>
+<td>1.036</td>
+<td>1.457</td>
+<td>1.868</td>
+<td>2.521</td>
+<td>4.570</td>
+<td>6.067</td>
+</tr>
+<tr>
+<td>type I signal</td>
+<td>0.042</td>
+<td>0.098</td>
+<td>0.134</td>
+<td>0.201</td>
+<td>0.350</td>
+<td>0.425</td>
+</tr>
+<tr>
+<td>FDR at BH 0.05</td>
+<td>0.167</td>
+<td>0.492</td>
+<td>0.552</td>
+<td>0.798</td>
+<td>0.901</td>
+<td>0.936</td>
+</tr>
+</tbody>
+</table>
+<p>Donor-to-donor variation in context response has to go somewhere. Denied a
+random slope, it is pushed into the interaction test statistic: by
+<span class="arithmatex">\(r \approx 4\)</span>, <strong>94 % of discoveries are false</strong>. The intercept coordinate stays
+calibrated throughout (<span class="arithmatex">\(\lambda\)</span> = 0.93–1.01), so this is specifically a failure
+on interaction tests, not a global inflation.</p>
+<p><strong>A second mechanism shows up at <span class="arithmatex">\(r = 0\)</span>.</strong> There the arm is correctly specified
+and <span class="arithmatex">\(\lambda\)</span> = 1.036, type I = 0.042 — yet FDR is 0.167 against DELTA's 0.016.
+The inflation is confined to null SNPs <em>inside causal genes</em>, where
+<span class="arithmatex">\(\lambda = 1.475\)</span> against DELTA's 0.986. Even with zero biological slope
+variance, a causal SNP with a dynamic effect injects donor-varying slope
+variance of order <span class="arithmatex">\(\gamma^2\mathrm{Var}(G)\)</span>, and a model with
+<span class="arithmatex">\(\Sigma_{\text{slope}} \equiv 0\)</span> has nowhere to put it. So the random-intercept
+design is anti-conservative at neighbouring SNPs <em>even when its assumption about
+the biology is exactly true</em>, provided any variant in the window has a dynamic
+effect.</p>
+<h3 id="34-the-scalar-shortcut-fails-in-both-directions-at-once">3.4 The scalar shortcut fails in both directions at once<a class="headerlink" href="#34-the-scalar-shortcut-fails-in-both-directions-at-once" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(r\)</span></th>
+<th>0</th>
+<th>1.05</th>
+<th>4.16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\lambda\)</span> intercept</td>
+<td>3.463</td>
+<td>3.009</td>
+<td>2.134</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lambda\)</span> context 1</td>
+<td>0.183</td>
+<td>0.299</td>
+<td>0.594</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lambda\)</span> context 2</td>
+<td>0.187</td>
+<td>0.323</td>
+<td>0.581</td>
+</tr>
+<tr>
+<td>type I intercept</td>
+<td>0.281</td>
+<td>0.248</td>
+<td>0.186</td>
+</tr>
+<tr>
+<td>type I signal</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.012</td>
+</tr>
+</tbody>
+</table>
+<p>Arm 2 is <strong>5–6× anti-conservative on the intercept while being so conservative
+on the contexts that it makes essentially no false discoveries at all.</strong> The
+disparity is extreme: <span class="arithmatex">\(\lambda_{\max}/\lambda_{\min}\)</span> reaches 18.9 at <span class="arithmatex">\(r = 0\)</span>,
+against 1.0–1.4 for DELTA.</p>
+<p>The mechanism is algebraic. Writing the per-coordinate ratio of true marginal to
+sampling variance as</p>
+<div class="arithmatex">\[t_k = \frac{\Sigma_{kk} + V_{kk}}{V_{kk}} = 1 + \frac{\Sigma_{kk}}{V_{kk}}\]</div>
+<p>the working model asserts <span class="arithmatex">\(t_k = 1 + \phi\)</span> for every <span class="arithmatex">\(k\)</span>, and REML for a single
+scale factor converges on the mean of the <span class="arithmatex">\(t_k\)</span>. The inflation per coordinate is
+then approximately <span class="arithmatex">\(\lambda_k \approx t_k/\bar t\)</span>, so <strong>any dispersion in <span class="arithmatex">\(t_k\)</span>
+forces some coordinates above 1 and others below it.</strong> Which coordinates land on
+which side is predictable: donor baseline expression varies a lot biologically
+but is estimated very precisely, since all <span class="arithmatex">\(n_d\)</span> cells inform the intercept, so
+<span class="arithmatex">\(t_{\text{int}}\)</span> is large. Here <span class="arithmatex">\(\Sigma_{00} = 0.25\)</span> against
+<span class="arithmatex">\(V_{\text{int}} \approx 0.011\)</span> gives <span class="arithmatex">\(t_{\text{int}} \approx 24\)</span>, while
+<span class="arithmatex">\(t_{\text{slope}} = 1 + r\)</span> by construction. At <span class="arithmatex">\(r = 0\)</span> that predicts
+<span class="arithmatex">\(\lambda_{\text{int}} = 2.77\)</span> against 3.46 observed and
+<span class="arithmatex">\(\lambda_{\text{slope}} = 0.12\)</span> against 0.18–0.19 observed.</p>
+<p>The failure softens as <span class="arithmatex">\(r\)</span> grows because raising the slope variance pulls
+<span class="arithmatex">\(t_{\text{slope}}\)</span> towards <span class="arithmatex">\(t_{\text{int}}\)</span> and compresses the dispersion. The
+scalar model is exactly right only when <span class="arithmatex">\(\Sigma \propto V_d\)</span> for all <span class="arithmatex">\(d\)</span> —
+that is, when the biological covariance happens to share the shape of the
+sampling covariance. Nothing in the biology makes that true.</p>
+<div class="admonition warning">
+<p class="admonition-title">Caveats for all three results</p>
+<ul>
+<li><strong>Power is saturated and the conservatism of arm 2 is therefore unpriced.</strong>
+  Power at BH 0.05 is 1.000 in every cell of the grid, because <span class="arithmatex">\(\beta_2 =
+  0.12\)</span> at <span class="arithmatex">\(D = 982\)</span> gives <span class="arithmatex">\(|z| \approx 8.5\)</span>–19.2 on the signal coordinate.
+  Arm 2 declares exactly the 60 true positives and nothing else at every
+  ratio. Its over-conservatism costs nothing <em>here</em>, and the table cannot
+  distinguish "well calibrated" from "refuses to reject". Measuring that cost
+  needs <span class="arithmatex">\(\beta_2 \approx 0.025\)</span>–0.05, corresponding to roughly 0.1–0.4 %
+  dynamic PVE — the regime where real discovery happens. <strong>That run is
+  pending, and until it exists the claim about arm 2 is about calibration
+  only, not about power.</strong></li>
+<li><strong>Cis-SNPs are drawn independently, so there is no LD.</strong> This makes FDR well
+  defined — every non-causal SNP is a genuine null — but optimistic relative
+  to a real cis-window, where a null SNP in LD with the causal one inherits
+  signal. The optimism applies to all three arms, though not necessarily
+  equally.</li>
+<li><strong>Arm 2's inflation lands on the coordinate carrying the main genetic
+  effect.</strong> In DELTA's parameterisation that is <span class="arithmatex">\(\beta_0\)</span>; CellRegMap handles
+  its own main effect differently, so the correspondence is to the
+  <em>variance-component shortcut</em>, not to the whole method. The transferable
+  claim is that a single variance component cannot be calibrated on more
+  than one coordinate at once — not that CellRegMap inflates interaction
+  FDR, which this table does not show.</li>
+<li><strong>One seed per ratio.</strong> Genotypes, donors and contexts are held fixed
+  across arms within a ratio, which makes the arm comparison paired and
+  clean, but each row is a single realisation of the design.</li>
+<li><strong><span class="arithmatex">\(\lambda\)</span> and type I can disagree</strong>, since <span class="arithmatex">\(\lambda\)</span> is a median-based
+  statistic and type I is a tail quantity. A conservative centre with a
+  correct tail is possible. FDR depends on the tail, so type I and FDR are
+  the primary quantities and <span class="arithmatex">\(\lambda\)</span> is supporting.</li>
+</ul>
+</div>
+<h2 id="reproducing">Reproducing<a class="headerlink" href="#reproducing" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Rscript<span class="w"> </span>calibration_sigma.R<span class="w"> </span>quick<span class="w">   </span><span class="c1"># D=200, G=40, r in {0,1,4}</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Rscript<span class="w"> </span>calibration_sigma.R<span class="w">         </span><span class="c1"># D=982, G=120, r in {0,0.25,0.5,1,2,4}</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Rscript<span class="w"> </span>plot_calibration.R<span class="w">          </span><span class="c1"># writes fig_qq_sigma.png</span>
+</span></code></pre></div>
+<p>Writes <code>calibration_sigma_summary.csv</code> and <code>calibration_sigma_raw.csv</code>.
+Requires <code>RTMB</code>.</p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../simulation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Simulation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Simulation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../OneK1K_sigma_results/" class="md-footer__link md-footer__link--next" aria-label="Next: Existence of donor-specific contextual effects in real data">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Existence of donor-specific contextual effects in real data
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

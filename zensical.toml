@@ -11,8 +11,12 @@ site_author = "Lifan Liang"
 # edit_uri = "edit/main/docs/"
 
 nav = [
-  { "Get started" = "index.md" },
-  { "Markdown in 5min" = "markdown.md" },
+  { "Negative Binomial model" = "NB-delta.md" },
+  { "Notation" = "notation.md" },
+  { "Simulation" = "simulation.md" },
+  { "Impact of random slope in simulation" = "sigma_calibration.md" },
+  { "Existence of donor-specific contextual effects in real data" = "OneK1K_sigma_results.md" },
+  { "Workflow chart for real data application" = "delta_workflow.md" }
 ]
 
 extra_javascript = [
